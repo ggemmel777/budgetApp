@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Budget Preview</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Windows Preview</p>
+        <h1>Simple Budget</h1>
+        <p class="hero-text">
+          A click-through browser version of your iPhone app so you can test the daily transaction flow now.
+        </p>
+      </div>
+      <div class="phone-frame">
+        <div class="app-card">
+          <div class="app-topbar">
+            <div>
+              <p class="mini-label" id="budgetPeriodLabel">Available This Week</p>
+              <h2 id="remainingAmount">$0.00</h2>
+            </div>
+            <div class="week-pill" id="weekRange">Week of --</div>
+          </div>
+
+          <section class="summary-grid">
+            <article class="summary-box">
+              <p class="mini-label">Budget</p>
+              <strong id="budgetAmount">$0.00</strong>
+            </article>
+            <article class="summary-box">
+              <p class="mini-label">Spent</p>
+              <strong id="spentAmount">$0.00</strong>
+            </article>
+            <article class="summary-box">
+              <p class="mini-label">Transactions</p>
+              <strong id="transactionCount">0</strong>
+            </article>
+          </section>
+
+          <nav class="tab-row" aria-label="Sections">
+            <button class="tab-button is-active" type="button" data-tab="entry">Entry</button>
+            <button class="tab-button" type="button" data-tab="transactions">Transactions</button>
+          </nav>
+
+          <main>
+            <section class="tab-panel is-active" id="entryPanel">
+              <form class="stack form-card" id="transactionForm">
+                <div class="section-heading">
+                  <h3>Add Transaction</h3>
+                </div>
+
+                <label class="field">
+                  <span>Dollar amount</span>
+                  <input id="amountInput" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="$24.50" required>
+                </label>
+
+                <label class="field">
+                  <span>Description</span>
+                  <input id="descriptionInput" type="text" placeholder="Coffee with client">
+                </label>
+
+                <label class="field">
+                  <span>Category</span>
+                  <select id="categoryInput"></select>
+                </label>
+
+                <label class="field">
+                  <span>Date</span>
+                  <input id="dateInput" type="date" required>
+                </label>
+
+                <button class="primary-button" type="submit">Save Transaction</button>
+              </form>
+
+              <section class="stack form-card">
+                <div class="section-heading">
+                  <h3>Budget</h3>
+                  <p id="budgetDescription">Weekly budget ready to track.</p>
+                </div>
+
+                <div class="button-stack">
+                  <button class="primary-button" id="openBudgetSetupButton" type="button">Setup Budget</button>
+                  <button class="secondary-button" id="openGoogleSheetsButton" type="button">Google Sheets Sync</button>
+                </div>
+              </section>
+            </section>
+
+            <section class="tab-panel" id="budgetPanel">
+              <form class="stack form-card" id="budgetForm">
+                <div class="section-heading">
+                  <h3>Setup Budget</h3>
+                  <p>Choose the budget amount and how often it resets.</p>
+                </div>
+
+                <label class="field">
+                  <span>Budget amount</span>
+                  <input id="weeklyBudgetInput" type="number" inputmode="decimal" min="0" step="0.01" placeholder="300.00">
+                </label>
+
+                <label class="field">
+                  <span>Budget type</span>
+                  <select id="budgetPeriodInput">
+                    <option value="weekly">Weekly</option>
+                    <option value="biweekly">Bi-Weekly</option>
+                    <option value="monthly">Monthly</option>
+                  </select>
+                </label>
+
+                <button class="primary-button" type="submit">Save Budget</button>
+                <button class="secondary-button" id="backToEntryButton" type="button">Back</button>
+              </form>
+            </section>
+
+            <section class="tab-panel" id="syncPanel">
+              <form class="stack form-card" id="syncForm">
+                <div class="section-heading">
+                  <h3>Google Sheets Sync</h3>
+                  <p>Preview the sync setup flow here. Full Google sign-in works in the iPhone app build.</p>
+                </div>
+
+                <label class="field">
+                  <span>Spreadsheet ID or URL</span>
+                  <input id="spreadsheetInput" type="text" placeholder="Paste spreadsheet ID or full URL">
+                </label>
+
+                <label class="field">
+                  <span>Sheet tab name</span>
+                  <input id="sheetNameInput" type="text" placeholder="Transactions">
+                </label>
+
+                <label class="field checkbox-field">
+                  <input id="syncEnabledInput" type="checkbox">
+                  <span>Enable Google Sheets sync</span>
+                </label>
+
+                <div class="sync-note" id="syncStatusNote">
+                  Google account connection is available in the iOS build.
+                </div>
+
+                <button class="primary-button" type="submit">Save Sync Settings</button>
+                <button class="secondary-button" id="backFromSyncButton" type="button">Back</button>
+              </form>
+            </section>
+
+            <section class="tab-panel" id="transactionsPanel">
+              <div class="section-heading">
+                <h3>Transactions</h3>
+                <p>Your saved entries stay in this browser.</p>
+              </div>
+
+              <div class="empty-state" id="emptyState">
+                <div class="empty-icon">+</div>
+                <p>No transactions yet.</p>
+                <span>Add one from the Entry tab to preview the flow.</span>
+              </div>
+
+              <ul class="transaction-list" id="transactionList"></ul>
+            </section>
+          </main>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
